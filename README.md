@@ -270,7 +270,13 @@
 
 ## LockFreeSet implementation
 
-    // TODO
+    My LockFreeSet implementation is based on Harris's Linked List algorithm. It achieves lock-freedom
+    by separating the deletion process into two steps: logical deletion (marking the next pointer) and
+    physical deletion (updating the predecessor's next pointer). This allows threads to traverse the
+    list without locking, skipping over logically deleted nodes and helping to physically remove them
+    as they go. To maintain the sorted order required for this algorithm with arbitrary Objects, I've
+    used hashCode() and System.identityHashCode() as keys. This ensures correct behavior and prevents
+    duplicates while allowing for fully concurrent operations.
 
 # HashTable
 

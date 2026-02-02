@@ -28,6 +28,11 @@ public class LockFreeNode {
         return this.next.compareAndSet(expected, newNode, expectedMark, mark);
     }
 
+    // Compare and set next Node with expected mark
+    public boolean compareAndSetNext(LockFreeNode expected, LockFreeNode newNode, boolean expectedMark, boolean mark) {
+        return this.next.compareAndSet(expected, newNode, expectedMark, mark);
+    }
+
     // Expose marked boolean
     public boolean isMarked() {
         return this.next.isMarked();
