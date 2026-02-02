@@ -270,7 +270,15 @@
 
 ## LockFreeSet implementation
 
-    // TODO
+    This lock-free set implementation uses Harris's approach of logical removal before physical
+    removal. Each node has a mark bit that indicates whether it has been logically removed. The
+    add() and remove() operations both traverse the list, cleaning up any marked nodes they
+    encounter along the way. The remove() operation first marks the node logically, then physically
+    removes it by updating the predecessor's next pointer. The add() operation checks for duplicates
+    during traversal and returns false if the element already exists. The contains() operation
+    simply traverses the list, skipping marked nodes, and returns true if it finds a matching
+    element. This approach is lock-free and provides good concurrency, as multiple threads can
+    traverse the list simultaneously while only contending on the specific nodes they are modifying.
 
 # HashTable
 
