@@ -270,7 +270,19 @@
 
 ## LockFreeSet implementation
 
-    // TODO
+    This lock-free set implementation uses Harris's technique with logical removal
+    before physical removal to achieve non-blocking synchronization. Each node uses
+    an AtomicMarkableReference for its next pointer, allowing us to mark nodes as
+    logically deleted without physically removing them from the list. The find() helper
+    method performs a clean traversal that skips marked nodes and physically removes
+    them by swinging the predecessor's next pointer, ensuring the list doesn't grow
+    indefinitely with deleted nodes. Additions use compareAndSet to atomically insert
+    new nodes only if the predecessor hasn't changed, and removals first mark the
+    target node as deleted before physically unlinking it. This approach allows for
+    high concurrency as threads never block each other, and failed CAS operations
+    simply retry rather than waiting. The implementation is robust to all standard
+    data races and ensures progress will be made by at least one thread in any
+    infinite execution.
 
 # HashTable
 
